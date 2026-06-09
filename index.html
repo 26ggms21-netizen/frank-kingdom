@@ -1,0 +1,1068 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#FDF9F4;--surface:#FFFFFF;--s2:#FDF6EE;--s3:#F5EFE6;
+--border:#E8DDD0;--border2:#D4C4B0;
+--t1:#1C1410;--t2:#5C4A38;--t3:#9C8870;
+--orange:#E8722A;--orange-l:#FEF0E6;--orange-d:#A84E1A;
+--teal:#1A8C6A;--teal-l:#E0F4ED;--teal-d:#0A5A42;
+--purple:#5A47C8;--purple-l:#EEEAFF;--purple-d:#3B2F99;
+--red:#C8383A;--red-l:#FDECEC;
+--amber:#B86A10;--amber-l:#FEF3E0;
+--blue:#1860A8;--blue-l:#E6F2FF;
+--green:#2E7D32;--green-l:#E8F5E9;
+--radius:12px;--radius-sm:8px;
+}
+body{font-family:'Noto Sans KR',system-ui,sans-serif;background:var(--bg);color:var(--t1);font-size:14px;line-height:1.65}
+
+/* ── HEADER ── */
+.hdr{background:var(--surface);border-bottom:1px solid var(--border);padding:0 1.5rem;position:sticky;top:0;z-index:60}
+.hdr-inner{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:12px;height:52px}
+.hdr-badge{font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--orange-l);color:var(--orange-d)}
+.hdr-title{font-size:17px;font-weight:700;flex:1;color:var(--t1)}
+.hdr-sub{font-size:12px;color:var(--t3)}
+
+/* ── NAV TABS ── */
+.nav{background:var(--surface);border-bottom:1px solid var(--border);padding:0 1.5rem;overflow-x:auto}
+.nav-inner{max-width:960px;margin:0 auto;display:flex}
+.nb{padding:11px 16px;font-size:12px;font-weight:700;border:none;background:none;cursor:pointer;color:var(--t3);border-bottom:2px solid transparent;white-space:nowrap;display:flex;align-items:center;gap:5px;font-family:inherit;transition:color .15s}
+.nb:hover{color:var(--t1)}
+.nb.on{color:var(--orange);border-bottom-color:var(--orange)}
+
+/* ── LAYOUT ── */
+.main{max-width:960px;margin:0 auto;padding:1.5rem}
+.panel{display:none}.panel.on{display:block}
+
+/* ── CARDS ── */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;margin-bottom:1rem;box-shadow:0 1px 8px rgba(0,0,0,.05)}
+.card-accent{border-left:4px solid var(--orange)}
+.card-teal{border-left:4px solid var(--teal)}
+.card-purple{border-left:4px solid var(--purple)}
+.ctitle{font-size:16px;font-weight:700;color:var(--t1);margin-bottom:.4rem}
+.csub{font-size:12px;color:var(--t3);margin-bottom:1rem;line-height:1.6}
+
+/* ── BADGES ── */
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px}
+.b-orange{background:var(--orange-l);color:var(--orange-d)}
+.b-teal{background:var(--teal-l);color:var(--teal-d)}
+.b-purple{background:var(--purple-l);color:var(--purple-d)}
+.b-amber{background:var(--amber-l);color:var(--amber)}
+.b-blue{background:var(--blue-l);color:var(--blue)}
+.b-red{background:var(--red-l);color:var(--red)}
+.b-green{background:var(--green-l);color:var(--green)}
+
+/* ── OVERVIEW CARDS ── */
+.ov-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1rem}
+.ov-box{background:var(--s2);border-radius:var(--radius-sm);padding:14px}
+.ov-box h4{font-size:13px;font-weight:700;margin-bottom:6px}
+.ov-box ul{font-size:12px;color:var(--t2);padding-left:14px;line-height:1.9}
+.ov-box li{margin-bottom:1px}
+.ov-core{background:var(--orange-l);border:1px solid #F5C097;border-radius:var(--radius-sm);padding:14px;margin-bottom:1rem}
+.ov-core p{font-size:14px;font-weight:700;color:var(--orange-d);line-height:1.6}
+
+/* ── FLOW DIAGRAM ── */
+.flow{display:flex;flex-direction:column;gap:0}
+.flow-item{display:flex;gap:12px;align-items:flex-start}
+.flow-left{display:flex;flex-direction:column;align-items:center;width:52px;flex-shrink:0}
+.flow-dot{width:12px;height:12px;border-radius:50%;background:var(--orange);border:2px solid var(--bg);outline:1.5px solid var(--orange);margin-top:4px;flex-shrink:0}
+.flow-line{width:2px;background:var(--border);flex:1;min-height:18px}
+.flow-year{font-size:11px;font-weight:700;color:var(--orange);text-align:center;line-height:1.3}
+.flow-body{flex:1;padding-bottom:1.2rem}
+.flow-body h4{font-size:13px;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.flow-body p{font-size:12px;color:var(--t2);line-height:1.7}
+.expand-btn{font-size:11px;color:var(--orange);background:none;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:3px;margin-top:5px;font-family:inherit}
+.expand-btn:hover{text-decoration:underline}
+.detail{background:var(--s2);border-left:3px solid var(--orange-l);border-radius:0 6px 6px 0;padding:9px 12px;font-size:12px;color:var(--t2);line-height:1.7;margin-top:7px;display:none}
+.detail.open{display:block}
+
+/* ── INFOGRAPHIC GRID ── */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1rem}
+.info-box{background:var(--s2);border-radius:var(--radius-sm);padding:13px}
+.info-box h4{font-size:12px;font-weight:700;margin-bottom:7px;display:flex;align-items:center;gap:6px}
+.info-box p{font-size:12px;color:var(--t2);line-height:1.7}
+.info-box .steps{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:5px}
+.info-box .step-pill{font-size:11px;padding:3px 9px;border-radius:99px;background:var(--orange-l);color:var(--orange-d);font-weight:700}
+.arrow{font-size:13px;color:var(--border2)}
+.quote-box{background:var(--amber-l);border-radius:var(--radius-sm);padding:12px 14px;margin-top:.75rem}
+.quote-box p{font-size:12px;color:#6B4A0A;font-style:italic;line-height:1.7}
+.quote-box cite{font-size:11px;color:var(--amber);display:block;margin-top:5px;font-style:normal}
+
+/* ── TABLES ── */
+table.hist{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+table.hist th{background:var(--orange);color:#fff;padding:8px 10px;text-align:left;font-weight:700}
+table.hist td{padding:8px 10px;border-bottom:1px solid var(--border);color:var(--t2)}
+table.hist tr:last-child td{border-bottom:none}
+table.hist tr:nth-child(even) td{background:var(--s2)}
+
+/* ── CHART (power curve) ── */
+.chart-wrap{background:#FFF8F2;border-radius:var(--radius-sm);padding:16px;margin-top:.75rem}
+.chart-svg{width:100%;display:block}
+.chart-tip{font-size:12px;color:var(--t3);margin-top:8px;display:flex;align-items:flex-start;gap:6px}
+.chart-tip::before{content:"💡";flex-shrink:0}
+
+/* ── ESCAPE ROOM ── */
+.er-header{background:linear-gradient(135deg,#3D2B1C,#5A3820);color:#fff;border-radius:var(--radius);padding:1.25rem;margin-bottom:1rem;position:relative;overflow:hidden}
+.er-header::after{content:'🏛️';position:absolute;right:16px;bottom:-4px;font-size:52px;opacity:.2}
+.er-header h3{font-size:18px;font-weight:700;margin-bottom:4px}
+.er-header p{font-size:13px;opacity:.8}
+.er-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1rem}
+.er-q{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:13px;cursor:pointer;transition:border-color .15s}
+.er-q:hover{border-color:var(--orange)}
+.er-q.solved{border-color:var(--teal);background:var(--teal-l)}
+.er-q.wrong-anim{animation:shake .3s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.er-q-num{font-size:11px;font-weight:700;color:var(--t3);margin-bottom:4px}
+.er-q-text{font-size:12px;color:var(--t1);line-height:1.6;margin-bottom:8px}
+.er-q-ans{font-size:11px;color:var(--teal);font-weight:700;display:none}
+.er-q.solved .er-q-ans{display:block}
+.er-opts{display:flex;flex-direction:column;gap:5px}
+.er-opt{padding:6px 10px;border:1px solid var(--border);border-radius:6px;font-size:11px;cursor:pointer;background:var(--surface);color:var(--t1);text-align:left;font-family:inherit;transition:background .1s}
+.er-opt:hover:not(:disabled){background:var(--s2)}
+.er-opt.right{background:var(--green-l);border-color:var(--green);color:var(--green)}
+.er-opt.wrong{background:var(--red-l);border-color:var(--red);color:var(--red)}
+.er-progress{background:var(--s2);border-radius:var(--radius-sm);padding:12px;display:flex;align-items:center;gap:12px;margin-bottom:1rem}
+.er-prog-bar{flex:1;height:8px;background:var(--border);border-radius:99px;overflow:hidden}
+.er-prog-fill{height:100%;background:var(--orange);border-radius:99px;transition:width .4s}
+.er-score{font-size:13px;font-weight:700;color:var(--orange)}
+.er-fame{background:var(--t1);color:#fff;border-radius:var(--radius-sm);padding:14px;text-align:center;display:none}
+.er-fame h4{font-size:16px;font-weight:700;margin-bottom:6px}
+.er-fame p{font-size:13px;opacity:.8}
+.er-timer{font-size:22px;font-weight:700;color:#FFC773;margin:8px 0}
+
+/* ── INTERVIEW ── */
+.iv-chars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:1rem}
+.iv-char{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius-sm);padding:12px;cursor:pointer;text-align:center;transition:border-color .15s}
+.iv-char:hover{border-color:var(--orange)}
+.iv-char.on{border-color:var(--orange);background:var(--orange-l)}
+.iv-char-icon{font-size:28px;margin-bottom:6px}
+.iv-char-name{font-size:12px;font-weight:700;color:var(--t1);margin-bottom:2px}
+.iv-char-role{font-size:10px;color:var(--t3)}
+.iv-box{background:var(--s2);border-radius:var(--radius-sm);padding:14px;margin-bottom:1rem}
+.iv-box .speaker{font-size:12px;font-weight:700;color:var(--orange);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.iv-box .msg{font-size:13px;color:var(--t1);line-height:1.7}
+.iv-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.iv-chip{padding:5px 12px;border:1px solid var(--border);border-radius:99px;font-size:11px;cursor:pointer;background:var(--surface);color:var(--t2);font-family:inherit;transition:background .1s}
+.iv-chip:hover{background:var(--orange-l);border-color:var(--orange);color:var(--orange-d)}
+.iv-history{max-height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.iv-msg-user{background:var(--orange-l);border-radius:12px 12px 4px 12px;padding:8px 12px;font-size:12px;color:var(--orange-d);align-self:flex-end;max-width:80%}
+.iv-msg-char{background:var(--surface);border:1px solid var(--border);border-radius:12px 12px 12px 4px;padding:8px 12px;font-size:12px;color:var(--t1);align-self:flex-start;max-width:80%;line-height:1.6}
+.iv-inp{display:flex;gap:8px}
+.iv-inp input{flex:1;border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 11px;font-size:12px;font-family:inherit;color:var(--t1);background:var(--surface)}
+.iv-inp input:focus{outline:none;border-color:var(--orange)}
+.iv-loading{display:none;font-size:12px;color:var(--t3);padding:8px 12px;background:var(--s2);border-radius:12px 12px 12px 4px;align-self:flex-start}
+.iv-loading.show{display:block}
+
+/* ── DEBATE ── */
+.db-banner{background:var(--orange);color:#fff;border-radius:var(--radius-sm);padding:14px;margin-bottom:1rem}
+.db-banner h4{font-size:15px;font-weight:700;margin-bottom:4px}
+.db-banner p{font-size:12px;opacity:.85}
+.db-sides{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin-bottom:1rem}
+.db-side{border-radius:var(--radius-sm);padding:12px;text-align:center}
+.db-side.pro{background:var(--teal-l);border:1.5px solid var(--teal)}
+.db-side.con{background:var(--red-l);border:1.5px solid var(--red)}
+.db-side h4{font-size:13px;font-weight:700}
+.db-side p{font-size:11px;color:var(--t2);margin-top:3px}
+.db-vs{font-size:18px;font-weight:700;color:var(--t3);text-align:center}
+.db-choose{display:flex;gap:8px;margin-bottom:1rem}
+.db-choose button{flex:1;padding:9px;border-radius:var(--radius-sm);font-size:13px;font-weight:700;cursor:pointer;border:2px solid var(--border);background:var(--surface);color:var(--t1);font-family:inherit;transition:all .15s}
+.db-choose button:hover{border-color:var(--orange);color:var(--orange)}
+.db-choose button.chosen{background:var(--orange);border-color:var(--orange);color:#fff}
+.db-chat{max-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:12px;background:var(--s2);border-radius:var(--radius-sm);padding:10px}
+.db-msg-user{background:var(--orange);border-radius:12px 12px 4px 12px;padding:8px 12px;font-size:12px;color:#fff;align-self:flex-end;max-width:85%}
+.db-msg-ai{background:var(--surface);border:1px solid var(--border);border-radius:12px 12px 12px 4px;padding:8px 12px;font-size:12px;color:var(--t1);align-self:flex-start;max-width:85%;line-height:1.6}
+.db-inp{display:flex;gap:8px}
+.db-inp textarea{flex:1;border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 11px;font-size:12px;font-family:inherit;color:var(--t1);background:var(--surface);resize:none;height:64px}
+.db-inp textarea:focus{outline:none;border-color:var(--orange)}
+.db-inp button{padding:8px 14px;background:var(--orange);color:#fff;border:none;border-radius:var(--radius-sm);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;align-self:flex-end}
+.db-inp button:hover{background:var(--orange-d)}
+
+/* ── WRITE / GROUP ── */
+.form-lbl{font-size:12px;font-weight:700;color:var(--t2);display:block;margin-bottom:4px}
+.form-inp,.form-sel,.form-ta{width:100%;border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 11px;font-size:13px;font-family:inherit;color:var(--t1);background:var(--surface);margin-bottom:10px}
+.form-inp:focus,.form-sel:focus,.form-ta:focus{outline:none;border-color:var(--orange)}
+.form-ta{resize:vertical;min-height:100px;line-height:1.7}
+.form-row{display:flex;gap:10px}.form-row>div{flex:1}
+.btn-primary{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;background:var(--orange);color:#fff;border:none;border-radius:var(--radius-sm);font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.btn-primary:hover{background:var(--orange-d)}
+.btn-sec{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;background:var(--surface);color:var(--t2);border:1px solid var(--border2);border-radius:var(--radius-sm);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+.btn-sec:hover{background:var(--s2)}
+.btn-danger{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;background:var(--surface);color:var(--red);border:1px solid #F5BABA;border-radius:var(--radius-sm);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+.btn-danger:hover{background:var(--red-l)}
+
+/* ── DASHBOARD ── */
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:1rem}
+.stat-box{background:var(--s2);border-radius:var(--radius-sm);padding:12px;text-align:center}
+.stat-num{font-size:26px;font-weight:700;color:var(--orange)}
+.stat-lbl{font-size:11px;color:var(--t3);margin-top:2px}
+.filter-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:.75rem}
+.ftab{padding:5px 12px;font-size:11px;font-weight:700;border:1px solid var(--border);border-radius:99px;cursor:pointer;background:var(--surface);color:var(--t3);font-family:inherit}
+.ftab.on{background:var(--orange-l);border-color:#F5C097;color:var(--orange-d)}
+.entry-card{background:var(--s2);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:7px}
+.entry-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:5px}
+.entry-name{font-size:12px;font-weight:700;color:var(--t1)}
+.entry-time{font-size:11px;color:var(--t3);margin-left:auto}
+.entry-body{font-size:12px;color:var(--t2);line-height:1.7}
+.entry-topic{font-size:11px;color:var(--orange);font-weight:700;margin-bottom:3px}
+.empty-msg{font-size:12px;color:var(--t3);padding:12px 0}
+.sec-head{font-size:13px;font-weight:700;color:var(--t1);margin:1.25rem 0 .6rem;padding-bottom:5px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:6px}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--t1);color:#fff;padding:9px 20px;border-radius:var(--radius-sm);font-size:12px;font-weight:700;opacity:0;transition:opacity .25s;pointer-events:none;z-index:999}
+.toast.show{opacity:1}
+
+/* ── RESPONSIVE ── */
+@media(max-width:600px){.ov-grid,.info-grid,.er-grid,.iv-chars,.db-sides,.stat-grid{grid-template-columns:1fr}.form-row{flex-direction:column}.db-sides{grid-template-columns:1fr}.db-vs{display:none}}
+</style>
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="hdr-inner">
+    <span class="hdr-badge">2022 개정 교육과정</span>
+    <div class="hdr-title">지중해 세계의 변화와 크리스트교의 확산</div>
+    <div class="hdr-sub">중학교 역사① · 16~17차시</div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <button class="nb on" onclick="go('overview')"><i class="ti ti-layout-dashboard" aria-hidden="true"></i> 수업 개요</button>
+    <button class="nb" onclick="go('frank')"><i class="ti ti-git-branch" aria-hidden="true"></i> 프랑크 왕국</button>
+    <button class="nb" onclick="go('byzantine')"><i class="ti ti-building-arch" aria-hidden="true"></i> 비잔티움 제국</button>
+    <button class="nb" onclick="go('escape')"><i class="ti ti-door-exit" aria-hidden="true"></i> 방탈출</button>
+    <button class="nb" onclick="go('activity')"><i class="ti ti-pencil" aria-hidden="true"></i> 학생 활동</button>
+    <button class="nb" onclick="go('dashboard')"><i class="ti ti-report-analytics" aria-hidden="true"></i> 교사 현황판</button>
+  </div>
+</nav>
+
+<main class="main">
+
+<!-- ═══════════════════════════════════════
+     📋 OVERVIEW
+═══════════════════════════════════════ -->
+<div id="panel-overview" class="panel on">
+  <div class="card card-accent">
+    <div class="ctitle">이 수업이 닿는 곳, 그리고 도구</div>
+    <div class="csub">III. 세계 종교의 확산과 지역 문화의 발전 · 비상교육 중학 역사① · 16~17차시</div>
+    <div class="ov-grid">
+      <div class="ov-box">
+        <h4>📚 교육과정</h4>
+        <div class="badge b-orange" style="margin-bottom:7px">[9역03-02]</div>
+        <ul>
+          <li>크리스트교 세계의 변화 설명</li>
+          <li>서아시아·지중해의 정치체 비교</li>
+          <li>종교·문화 탐구 (프랑크·비잔티움)</li>
+          <li>지식·이해: 제국과 크리스트교의 연관</li>
+          <li>과정·기능: 사료 해석·주장·근거</li>
+          <li>가치·태도: 다양한 관점 존중</li>
+        </ul>
+      </div>
+      <div class="ov-box">
+        <h4>🤖 AI 수업 도구</h4>
+        <ul style="list-style:none;padding:0">
+          <li style="margin-bottom:6px"><span class="badge b-orange">인포그래픽</span> 프랑크 왕국 흐름도</li>
+          <li style="margin-bottom:6px"><span class="badge b-teal">타임라인</span> 비잔티움 제국 연대기</li>
+          <li style="margin-bottom:6px"><span class="badge b-purple">방탈출</span> 5단계 역사 퀴즈</li>
+          <li style="margin-bottom:6px"><span class="badge b-amber">AI 인터뷰</span> 역사 인물과 대화</li>
+          <li style="margin-bottom:6px"><span class="badge b-blue">AI 토론</span> 크리스트교 공인 논쟁</li>
+          <li><span class="badge b-red">형성평가</span> 교사 현황판 연동</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ov-core">
+      <p style="font-size:11px;color:var(--orange-d);font-weight:700;margin-bottom:5px">🔑 핵심 아이디어 · IB CORE IDEA</p>
+      <p>크리스트교 세계의 분열(로마 가톨릭 vs 그리스 정교)과 프랑크 왕국·비잔티움 제국의 성쇠는<br>오늘날 서유럽과 동유럽 문화의 뿌리를 형성하였다.</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <span class="badge b-orange">깊이 있는 학습</span>
+      <span class="badge b-teal">교과 고유의 탐구</span>
+      <span class="badge b-purple">과정 중심 평가</span>
+      <span class="badge b-blue">디지털 소양</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">수업 흐름 한눈에 보기</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px">
+      <div style="background:var(--orange-l);border-radius:var(--radius-sm);padding:12px;text-align:center;cursor:pointer" onclick="go('frank')">
+        <div style="font-size:22px;margin-bottom:4px">🏰</div>
+        <div style="font-size:12px;font-weight:700;color:var(--orange-d)">① 프랑크 왕국</div>
+        <div style="font-size:11px;color:var(--orange-d);margin-top:2px">인포그래픽 · 흐름도</div>
+      </div>
+      <div style="background:var(--teal-l);border-radius:var(--radius-sm);padding:12px;text-align:center;cursor:pointer" onclick="go('byzantine')">
+        <div style="font-size:22px;margin-bottom:4px">🏛️</div>
+        <div style="font-size:12px;font-weight:700;color:var(--teal-d)">② 비잔티움 제국</div>
+        <div style="font-size:11px;color:var(--teal-d);margin-top:2px">타임라인 · 자료</div>
+      </div>
+      <div style="background:var(--purple-l);border-radius:var(--radius-sm);padding:12px;text-align:center;cursor:pointer" onclick="go('escape')">
+        <div style="font-size:22px;margin-bottom:4px">🚪</div>
+        <div style="font-size:12px;font-weight:700;color:var(--purple-d)">③ 방탈출</div>
+        <div style="font-size:11px;color:var(--purple-d);margin-top:2px">5단계 퀴즈</div>
+      </div>
+      <div style="background:var(--amber-l);border-radius:var(--radius-sm);padding:12px;text-align:center;cursor:pointer" onclick="go('activity')">
+        <div style="font-size:22px;margin-bottom:4px">✍️</div>
+        <div style="font-size:12px;font-weight:700;color:var(--amber)">④ 개인 글쓰기</div>
+        <div style="font-size:11px;color:var(--amber);margin-top:2px">AI 인터뷰 · 토론</div>
+      </div>
+      <div style="background:var(--blue-l);border-radius:var(--radius-sm);padding:12px;text-align:center;cursor:pointer" onclick="go('activity');setTimeout(()=>switchAct('group'),200)">
+        <div style="font-size:22px;margin-bottom:4px">👥</div>
+        <div style="font-size:12px;font-weight:700;color:var(--blue)">⑤ 모둠 활동</div>
+        <div style="font-size:11px;color:var(--blue);margin-top:2px">PT 대결 · 협동 탐구</div>
+      </div>
+      <div style="background:var(--s3);border-radius:var(--radius-sm);padding:12px;text-align:center;cursor:pointer" onclick="go('dashboard')">
+        <div style="font-size:22px;margin-bottom:4px">📊</div>
+        <div style="font-size:12px;font-weight:700;color:var(--t2)">⑥ 교사 현황판</div>
+        <div style="font-size:11px;color:var(--t3);margin-top:2px">실시간 제출 확인</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     🏰 FRANK KINGDOM INFOGRAPHIC
+═══════════════════════════════════════ -->
+<div id="panel-frank" class="panel">
+  <div class="card card-accent">
+    <div style="font-size:11px;font-weight:700;color:var(--t3);margin-bottom:4px">📊 인포그래픽 · 프랑크 왕국의 등장</div>
+    <div class="ctitle">게르만족의 이동과 프랑크 왕국의 등장</div>
+    <div class="csub">서로마 멸망(476) → 프랑크 왕국 성립 → 카를루스 대제의 통일</div>
+
+    <!-- 흐름도 -->
+    <div class="info-grid">
+      <div class="info-box" style="background:var(--orange-l)">
+        <h4>🏹 ① 게르만족의 이동</h4>
+        <p>유럽 북부에서 농경·목축 생활하던 게르만족이 <strong style="color:var(--orange-d)">4세기 말 훈족의 압박</strong>으로 대규모 이동 → 서로마 곳곳에 나라를 세움</p>
+        <div class="steps" style="margin-top:8px">
+          <span class="step-pill">훈족 압박</span>
+          <span class="arrow">→</span>
+          <span class="step-pill">대이동</span>
+          <span class="arrow">→</span>
+          <span class="step-pill">서로마 멸망(476)</span>
+        </div>
+      </div>
+      <div class="info-box" style="background:var(--teal-l)">
+        <h4>👑 ② 프랑크 왕국 성립</h4>
+        <p><strong style="color:var(--teal-d)">클로비스</strong>가 갈리아 지방에 프랑크 왕국 건립. 크리스트교로 개종 → 로마 가톨릭교회와 협력 → 게르만-로마 문화 융합</p>
+        <div class="steps" style="margin-top:8px">
+          <span class="step-pill" style="background:var(--teal-l);color:var(--teal-d)">클로비스 개종</span>
+          <span class="arrow">→</span>
+          <span class="step-pill" style="background:var(--teal-l);color:var(--teal-d)">교회 협력</span>
+        </div>
+      </div>
+      <div class="info-box" style="background:var(--purple-l)">
+        <h4>⚔️ ③ 카를루스 대제</h4>
+        <p>8세기 말 옛 서로마 영토 대부분 회복. 교황으로부터 <strong style="color:var(--purple-d)">서로마 황제 관 수여(800)</strong> → 게르만·로마·크리스트교 문화 융합</p>
+        <div class="steps" style="margin-top:8px">
+          <span class="step-pill" style="background:var(--purple-l);color:var(--purple-d)">영토 통일</span>
+          <span class="arrow">→</span>
+          <span class="step-pill" style="background:var(--purple-l);color:var(--purple-d)">황제 관 수여</span>
+        </div>
+      </div>
+      <div class="info-box" style="background:var(--amber-l)">
+        <h4>📜 ④ 왕국의 분열</h4>
+        <p>카를루스 대제 사후 후손에게 분할 상속 → <strong style="color:var(--amber)">베르됭 조약(843)</strong>으로 서·중·동프랑크 3분 → 오늘날 프랑스·이탈리아·독일의 기원</p>
+        <div class="steps" style="margin-top:8px">
+          <span class="step-pill" style="background:var(--amber-l);color:var(--amber)">서프랑크</span>
+          <span class="arrow">→</span>
+          <span class="step-pill" style="background:var(--amber-l);color:var(--amber)">중프랑크</span>
+          <span class="arrow">→</span>
+          <span class="step-pill" style="background:var(--amber-l);color:var(--amber)">동프랑크</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="quote-box">
+      <p>"카를루스 대제는 샤를마뉴, 카알 등으로 불리며 프랑스·이탈리아·독일에서 시조로 여겨진다. 궁정과 수도원에 학교를 세우고 수도사에게 고전을 필사하게 하는 등 문화 발전에 힘썼다."</p>
+      <cite>— 교과서 「인물 역사 읽기」</cite>
+    </div>
+
+    <div style="margin-top:1rem">
+      <div class="sec-head"><i class="ti ti-list" aria-hidden="true"></i> 핵심 관계 정리</div>
+      <table class="hist">
+        <thead><tr><th>주체</th><th>역할</th><th>결과</th></tr></thead>
+        <tbody>
+          <tr><td>클로비스</td><td>프랑크 왕국 건립 + 크리스트교 개종</td><td>로마 가톨릭과 게르만 문화 융합 기반</td></tr>
+          <tr><td>카를루스 대제</td><td>영토 통일 + 교황으로부터 황제 관</td><td>서유럽 크리스트교 문명권 형성</td></tr>
+          <tr><td>로마 교황</td><td>황제 관 수여 + 가톨릭 보급 협력</td><td>교회 권위 강화 + 정치적 영향력 확대</td></tr>
+          <tr><td>베르됭 조약</td><td>왕국 3분 상속</td><td>프랑스·이탈리아·독일의 기원</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 개념적·논쟁적 질문 -->
+  <div class="card card-teal">
+    <div style="font-size:11px;font-weight:700;color:var(--t3);margin-bottom:4px">🔵🔴 개념적 &amp; 논쟁적 질문</div>
+    <div class="ctitle">질문으로 깊이 · 토론하기</div>
+    <div style="background:var(--teal-l);border-radius:var(--radius-sm);padding:12px;margin-bottom:10px">
+      <div class="badge b-teal" style="margin-bottom:6px">Conceptual · 개념적</div>
+      <p style="font-size:13px;color:var(--teal-d);font-weight:700">왜 클로비스의 크리스트교 개종이 프랑크 왕국 발전의 결정적 계기가 되었을까?</p>
+      <p style="font-size:11px;color:var(--t3);margin-top:4px">🔎 로마 교회와의 관계, 게르만-로마 융합과 연결해 설명</p>
+    </div>
+    <div style="background:var(--orange-l);border-radius:var(--radius-sm);padding:12px">
+      <div class="badge b-orange" style="margin-bottom:6px">Debatable · 논쟁적</div>
+      <p style="font-size:13px;color:var(--orange-d);font-weight:700">카를루스 대제가 교황으로부터 황제 관을 받은 것은 '종교적 축복'이었을까, '정치적 거래'였을까?</p>
+      <div style="display:flex;gap:6px;margin-top:10px">
+        <button class="btn-primary" style="font-size:11px;padding:6px 14px" onclick="go('activity');setTimeout(()=>switchAct('debate'),200)">찬성 입장으로 토론</button>
+        <button class="btn-sec" style="font-size:11px" onclick="go('activity');setTimeout(()=>switchAct('debate'),200)">반대 입장으로 토론</button>
+        <button class="btn-sec" style="font-size:11px" onclick="go('activity');setTimeout(()=>switchAct('debate'),200)">조건부 동의</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     🏛️ BYZANTINE EMPIRE
+═══════════════════════════════════════ -->
+<div id="panel-byzantine" class="panel">
+  <!-- 타임라인 -->
+  <div class="card card-teal">
+    <div style="font-size:11px;font-weight:700;color:var(--t3);margin-bottom:4px">📅 타임라인 · 비잔티움 제국</div>
+    <div class="ctitle">비잔티움 제국 천 년의 흐름</div>
+    <div class="csub">동로마 제국의 계승 → 전성기 → 쇠퇴 → 멸망(1453)</div>
+
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-left"><div class="flow-year" style="color:var(--teal)">476</div><div class="flow-dot" style="background:var(--teal)"></div><div class="flow-line"></div></div>
+        <div class="flow-body">
+          <h4>서로마 멸망 → 동로마(비잔티움) 존속 <span class="badge b-teal">배경</span></h4>
+          <p>서로마가 게르만족에 의해 멸망한 후에도 동로마(비잔티움)는 수도 콘스탄티노폴리스를 중심으로 로마 제국의 전통을 이어 번영.</p>
+          <button class="expand-btn" onclick="toggleD(this)"><i class="ti ti-chevron-down" aria-hidden="true"></i> 더 보기</button>
+          <div class="detail">콘스탄티노폴리스는 유럽과 아시아를 잇는 교역로의 중심지로, 서로마 멸망 이후에도 크리스트교의 중심지이자 무역 요충지로 기능했다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-left"><div class="flow-year" style="color:var(--teal)">6세기</div><div class="flow-dot" style="background:var(--teal)"></div><div class="flow-line"></div></div>
+        <div class="flow-body">
+          <h4>유스티니아누스 황제 시대 <span class="badge b-teal">전성기</span></h4>
+          <p>옛 서로마 영토 상당 부분 회복. <strong style="color:var(--teal-d)">유스티니아누스 법전</strong> 편찬 → 로마법 집대성. 성 소피아 성당 재건.</p>
+          <button class="expand-btn" onclick="toggleD(this)"><i class="ti ti-chevron-down" aria-hidden="true"></i> 더 보기</button>
+          <div class="detail">유스티니아누스 황제는 황제 중심의 중앙 집권 체제를 정비하고, 교회의 우두머리 역할까지 담당(황제 교황주의)했다. 성 소피아 성당은 비잔티움 양식의 대표적 건물로, 거대한 돔과 화려한 모자이크 벽화가 특징이다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-left"><div class="flow-year" style="color:var(--amber)">726</div><div class="flow-dot" style="background:var(--amber)"></div><div class="flow-line"></div></div>
+        <div class="flow-body">
+          <h4>성상 숭배 금지령 <span class="badge b-amber">분열</span></h4>
+          <p>레오 3세의 성상 파괴 명령 → 로마 교황 거부 → 동서 교회 갈등 심화 → 1054년 로마 가톨릭 / 그리스 정교로 분리.</p>
+          <button class="expand-btn" onclick="toggleD(this)"><i class="ti ti-chevron-down" aria-hidden="true"></i> 더 보기</button>
+          <div class="detail">성상 숭배 금지령은 동서 교회 대립이 심화되는 계기가 되었다. 이 문제만으로 크리스트교 세계가 분열된 것은 아니며, 신학적·정치적 갈등이 누적된 결과였다. 그리스 정교에서는 성상을 만들지 않았기 때문에 평면적인 그림이나 모자이크 벽화가 발달했다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-left"><div class="flow-year" style="color:var(--red)">11C~</div><div class="flow-dot" style="background:var(--red)"></div><div class="flow-line"></div></div>
+        <div class="flow-body">
+          <h4>쇠퇴 시작 <span class="badge b-red">쇠퇴기</span></h4>
+          <p>귀족의 대토지 소유 확산 → 자영농 몰락 → 군사력 약화. 십자군 전쟁으로 더욱 쇠퇴.</p>
+          <button class="expand-btn" onclick="toggleD(this)"><i class="ti ti-chevron-down" aria-hidden="true"></i> 더 보기</button>
+          <div class="detail">비잔티움 제국은 이민족의 침입을 막기 위해 농민들에게 군역의 대가로 토지를 지급했지만, 11세기 이후 귀족의 대토지 소유가 확산되며 자영농이 몰락하고 군사력도 약화되었다.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-left"><div class="flow-year" style="color:var(--red)">1453</div><div class="flow-dot" style="background:var(--red)"></div></div>
+        <div class="flow-body" style="padding-bottom:0">
+          <h4>오스만 제국에 멸망 <span class="badge b-red">멸망</span></h4>
+          <p>십자군 전쟁으로 쇠퇴 → 오스만 제국의 공격으로 콘스탄티노폴리스 함락(1453). 서로마 멸망(476) 이후 약 <strong style="color:var(--red)">1,000년</strong> 존속.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 국력 그래프 -->
+    <div class="chart-wrap" style="margin-top:1rem">
+      <div style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:10px">📈 비잔티움 제국 국력 변동 그래프</div>
+      <svg viewBox="0 0 560 160" class="chart-svg">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1A8C6A" stop-opacity=".25"/>
+            <stop offset="100%" stop-color="#1A8C6A" stop-opacity=".02"/>
+          </linearGradient>
+        </defs>
+        <rect width="560" height="160" rx="6" fill="#F5FAF7"/>
+        <!-- grid lines -->
+        <line x1="40" y1="20" x2="40" y2="135" stroke="#D0E8DC" stroke-width="1"/>
+        <line x1="40" y1="135" x2="540" y2="135" stroke="#D0E8DC" stroke-width="1"/>
+        <!-- area -->
+        <polygon points="40,100 140,55 240,50 340,90 440,70 540,125 540,135 40,135" fill="url(#g1)"/>
+        <!-- line -->
+        <polyline points="40,100 140,55 240,50 340,90 440,70 540,125" fill="none" stroke="#1A8C6A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- dots -->
+        <circle cx="40" cy="100" r="4" fill="#1A8C6A"/>
+        <circle cx="140" cy="55" r="4" fill="#1A8C6A"/>
+        <circle cx="240" cy="50" r="4" fill="#1A8C6A"/>
+        <circle cx="340" cy="90" r="4" fill="#1A8C6A"/>
+        <circle cx="440" cy="70" r="4" fill="#1A8C6A"/>
+        <circle cx="540" cy="125" r="4" fill="#E24B4A"/>
+        <!-- labels -->
+        <text x="40" y="152" text-anchor="middle" font-size="10" fill="#9C8870">서로마 멸망</text>
+        <text x="140" y="152" text-anchor="middle" font-size="10" fill="#9C8870">유스티니아누스</text>
+        <text x="240" y="152" text-anchor="middle" font-size="10" fill="#9C8870">전성기</text>
+        <text x="340" y="152" text-anchor="middle" font-size="10" fill="#9C8870">성상 갈등</text>
+        <text x="440" y="152" text-anchor="middle" font-size="10" fill="#9C8870">십자군 시대</text>
+        <text x="540" y="152" text-anchor="middle" font-size="10" fill="#E24B4A">멸망(1453)</text>
+      </svg>
+      <div class="chart-tip">국력은 유스티니아누스 시대에 정점을 찍고, 성상 숭배 갈등 → 귀족의 대토지 확산 → 십자군 전쟁을 거치며 하락해 멸망에 이른다.</div>
+    </div>
+  </div>
+
+  <!-- 비잔티움 문화 + 그리스 정교 -->
+  <div class="card">
+    <div style="font-size:11px;font-weight:700;color:var(--t3);margin-bottom:4px">🎨 학습지 · 비잔티움 제국의 문화</div>
+    <div class="ctitle">법 · 문화 · 종교 — 비잔티움이 남긴 것</div>
+    <div class="info-grid">
+      <div class="info-box">
+        <h4>📜 유스티니아누스 법전</h4>
+        <p>로마법을 집대성한 법전. 후에 <strong>유럽 법률의 토대</strong>가 됨. 근대 민법에도 영향.</p>
+      </div>
+      <div class="info-box">
+        <h4>✝️ 그리스 정교</h4>
+        <p>동로마 국교로 발전한 크리스트교. <strong>황제 교황주의</strong>(황제가 교회까지 지배). 1054년 로마 가톨릭과 분리.</p>
+      </div>
+      <div class="info-box">
+        <h4>🏛️ 비잔티움 양식</h4>
+        <p>거대한 돔 + 화려한 모자이크 벽화. 대표: <strong>성 소피아 성당</strong>. 입체 조각 대신 평면 그림·모자이크 발달.</p>
+      </div>
+      <div class="info-box">
+        <h4>🌍 동유럽 전파</h4>
+        <p>키릴 형제가 그리스어 기반의 <strong>키릴 문자</strong> 창제 → 슬라브족에게 언어·종교 전파 → 오늘날 동유럽·러시아 문화의 뿌리.</p>
+      </div>
+    </div>
+    <div class="quote-box" style="background:var(--teal-l)">
+      <p style="color:#0A5A42">"비잔티움의 문화는 언어, 종교, 건축 양식 등에서 동유럽 문화에 영향을 주었으며, 그리스·로마 고전을 연구하여 서유럽 르네상스에도 영향을 끼쳤다."</p>
+      <cite style="color:var(--teal)">— 교과서 「세계 종교의 확산과 지역 문화의 발전」</cite>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     🚪 ESCAPE ROOM
+═══════════════════════════════════════ -->
+<div id="panel-escape" class="panel">
+  <div class="er-header">
+    <div style="font-size:11px;font-weight:700;opacity:.7;margin-bottom:6px">🏛️ 기능 1 · 역사 방탈출</div>
+    <h3>5단계 퀴즈로 탈출하라!</h3>
+    <p>제한 시간 안에 5문제를 모두 풀면 명예의 전당(Hall of Fame)에 기록!</p>
+    <div class="er-timer" id="er-timer">05:00</div>
+  </div>
+
+  <div class="er-progress">
+    <span style="font-size:12px;color:var(--t2)">진행</span>
+    <div class="er-prog-bar"><div class="er-prog-fill" id="er-pfill" style="width:0%"></div></div>
+    <span class="er-score" id="er-pscore">0 / 5</span>
+    <button class="btn-sec" style="font-size:11px;padding:6px 12px" onclick="resetEscape()"><i class="ti ti-refresh" aria-hidden="true"></i> 재시작</button>
+  </div>
+
+  <div class="er-grid" id="er-grid"></div>
+  <div class="er-fame" id="er-fame"></div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     ✍️ STUDENT ACTIVITY
+═══════════════════════════════════════ -->
+<div id="panel-activity" class="panel">
+  <!-- Activity sub-tabs -->
+  <div style="display:flex;gap:6px;margin-bottom:1rem;border-bottom:1px solid var(--border);padding-bottom:0">
+    <button class="nb on" id="abt-write" onclick="switchAct('write')"><i class="ti ti-pencil" aria-hidden="true"></i> 개인 글쓰기</button>
+    <button class="nb" id="abt-interview" onclick="switchAct('interview')"><i class="ti ti-microphone" aria-hidden="true"></i> AI 인터뷰</button>
+    <button class="nb" id="abt-debate" onclick="switchAct('debate')"><i class="ti ti-scale" aria-hidden="true"></i> AI 토론</button>
+    <button class="nb" id="abt-group" onclick="switchAct('group')"><i class="ti ti-users" aria-hidden="true"></i> 모둠 활동</button>
+  </div>
+
+  <!-- 개인 글쓰기 -->
+  <div id="act-write" class="card card-accent">
+    <div style="font-size:11px;font-weight:700;color:var(--t3);margin-bottom:4px">✏️ 개인 활동 · 글쓰기</div>
+    <div class="ctitle">내 생각을 역사 근거로 표현하기</div>
+    <div class="csub">학습한 내용을 바탕으로 자신의 생각을 정리해 제출하세요.</div>
+    <div class="form-row">
+      <div><label class="form-lbl">이름</label><input class="form-inp" id="w-name" placeholder="이름 입력" type="text"/></div>
+      <div><label class="form-lbl">글쓰기 주제</label>
+        <select class="form-sel" id="w-topic">
+          <option value="q1">① 크리스트교 분열(1054)의 원인은?</option>
+          <option value="q2">② 비잔티움 제국이 1,000년 지속된 이유는?</option>
+          <option value="q3">③ 카를루스 대제가 서유럽에 미친 영향은?</option>
+          <option value="q4">④ 내가 콘스탄티노폴리스 시민이라면? (상상 글쓰기)</option>
+        </select>
+      </div>
+    </div>
+    <label class="form-lbl">나의 생각 <span style="font-size:11px;color:var(--t3)" id="w-cnt">(0자)</span></label>
+    <textarea class="form-ta" id="w-text" placeholder="여기에 자신의 생각을 자유롭게 써보세요. (최소 50자 이상)" oninput="document.getElementById('w-cnt').textContent='('+this.value.length+'자)'"></textarea>
+    <button class="btn-primary" onclick="submitWrite()"><i class="ti ti-send" aria-hidden="true"></i> 제출하기</button>
+    <div id="w-history" style="margin-top:12px"></div>
+  </div>
+
+  <!-- AI 인터뷰 -->
+  <div id="act-interview" class="card card-accent" style="display:none">
+    <div style="font-size:11px;font-weight:700;color:var(--t3);margin-bottom:4px">🎙️ 기능 2 · AI 역사인물 인터뷰</div>
+    <div class="ctitle">역사 인물과 직접 대화한다</div>
+    <div class="csub">인물을 선택하고 궁금한 것을 물어보세요. AI가 해당 인물의 입장에서 답합니다.</div>
+    <div class="iv-chars" id="iv-chars">
+      <div class="iv-char on" onclick="selectChar(this,'카를루스 대제','👑','프랑크 왕국의 황제')">
+        <div class="iv-char-icon">👑</div>
+        <div class="iv-char-name">카를루스 대제</div>
+        <div class="iv-char-role">프랑크 왕국 황제</div>
+      </div>
+      <div class="iv-char" onclick="selectChar(this,'유스티니아누스 황제','🏛️','동로마 제국의 황제')">
+        <div class="iv-char-icon">🏛️</div>
+        <div class="iv-char-name">유스티니아누스</div>
+        <div class="iv-char-role">동로마 황제</div>
+      </div>
+      <div class="iv-char" onclick="selectChar(this,'클로비스','⚔️','프랑크 왕국 건립자')">
+        <div class="iv-char-icon">⚔️</div>
+        <div class="iv-char-name">클로비스</div>
+        <div class="iv-char-role">프랑크 왕국 건립자</div>
+      </div>
+      <div class="iv-char" onclick="selectChar(this,'초기 크리스트교 신자','✝️','박해받던 신자')">
+        <div class="iv-char-icon">✝️</div>
+        <div class="iv-char-name">크리스트교 신자</div>
+        <div class="iv-char-role">박해받던 초기 신자</div>
+      </div>
+    </div>
+    <div class="iv-box" id="iv-intro">
+      <div class="speaker"><span id="iv-char-icon">👑</span> <span id="iv-char-name">카를루스 대제</span></div>
+      <div class="msg" id="iv-intro-msg">나는 프랑크 왕국의 황제 카를루스요! 게르만·로마·크리스트교 문화를 하나로 통합하고 서유럽의 기틀을 마련했소. 무엇이든 물어보시오!</div>
+    </div>
+    <div class="iv-chips" id="iv-chips">
+      <button class="iv-chip" onclick="askChar('교황으로부터 황제 관을 받은 것에 대해 설명해 주세요.')">황제 관을 받은 이유는?</button>
+      <button class="iv-chip" onclick="askChar('크리스트교를 어떻게 활용하셨나요?')">크리스트교와의 관계는?</button>
+      <button class="iv-chip" onclick="askChar('왕국이 분열된 것에 대해 어떻게 생각하시나요?')">왕국 분열 소감은?</button>
+      <button class="iv-chip" onclick="askChar('서유럽 문화에 어떤 영향을 주셨나요?')">서유럽에 미친 영향은?</button>
+    </div>
+    <div class="iv-history" id="iv-history"></div>
+    <div class="iv-loading" id="iv-loading">답변 작성 중...</div>
+    <div class="iv-inp">
+      <input type="text" id="iv-input" placeholder="인물에게 질문을 입력하세요..." onkeydown="if(event.key==='Enter')sendIv()"/>
+      <button class="btn-primary" style="font-size:12px;padding:8px 14px" onclick="sendIv()"><i class="ti ti-send" aria-hidden="true"></i></button>
+    </div>
+  </div>
+
+  <!-- AI 토론 -->
+  <div id="act-debate" class="card card-accent" style="display:none">
+    <div style="font-size:11px;font-weight:700;color:var(--t3);margin-bottom:4px">⚖️ 메인 활동 · AI 토론</div>
+    <div class="db-banner">
+      <div style="font-size:11px;font-weight:700;opacity:.8;margin-bottom:4px">법정에 선 역사 ⚖️</div>
+      <h4>콘스탄티누스의 크리스트교 공인,<br>정당한가? — AI와 토론하기</h4>
+      <p>AI를 토론 상대로, 내 주장을 던지면 근거가 약한 곳을 짚어 주고 반박한다.</p>
+    </div>
+    <div class="db-sides">
+      <div class="db-side pro"><h4>🛡️ 변호인</h4><p>종교의 자유였다!</p></div>
+      <div class="db-vs">VS</div>
+      <div class="db-side con"><h4>⚖️ 검사</h4><p>제국 통치의 수단!</p></div>
+    </div>
+    <div class="db-choose" id="db-choose">
+      <button onclick="chooseDbSide('pro',this)">🛡️ 변호인으로 토론</button>
+      <button onclick="chooseDbSide('con',this)">⚖️ 검사로 토론</button>
+      <button onclick="chooseDbSide('mid',this)">🤝 조건부 동의</button>
+    </div>
+    <div id="db-hint" style="background:var(--amber-l);border-radius:var(--radius-sm);padding:10px 12px;margin-bottom:.75rem;font-size:12px;color:#6B4A0A;display:none">
+      <strong>꼭 넣기</strong> — ① 역사적 근거(밀라노 칙령·박해 종식·제국 통합) ② 오늘날 사례(종교의 자유 vs 정치적 이용)
+    </div>
+    <div class="db-chat" id="db-chat"></div>
+    <div class="db-inp">
+      <textarea id="db-input" placeholder="내 주장과 근거를 입력하세요..."></textarea>
+      <button onclick="sendDebate()"><i class="ti ti-send" aria-hidden="true"></i> 보내기</button>
+    </div>
+  </div>
+
+  <!-- 모둠 활동 -->
+  <div id="act-group" class="card card-teal" style="display:none">
+    <div style="font-size:11px;font-weight:700;color:var(--t3);margin-bottom:4px">👥 모둠 협동 탐구</div>
+    <div class="ctitle">'크리스트교 세계의 가장 위대한 유산' PT 대결!</div>
+    <div class="csub">모둠이 가장 위대한 유산 1개를 골라 Google 슬라이드 3장으로 발표 → 전체 투표</div>
+
+    <div class="info-grid" style="margin-bottom:.75rem">
+      <div class="info-box" style="background:var(--orange-l)"><h4>A · 프랑크 왕국의 유산</h4><p>서유럽 국가(프랑스·독일·이탈리아)의 기원, 게르만-로마-크리스트교 융합 문화</p></div>
+      <div class="info-box" style="background:var(--teal-l)"><h4>B · 유스티니아누스 법전</h4><p>로마법 집대성 → 유럽 근대 법률의 뿌리. 현대 법치주의와의 연결</p></div>
+      <div class="info-box" style="background:var(--purple-l)"><h4>C · 그리스 정교 · 비잔티움 문화</h4><p>동유럽·러시아 문화의 뿌리. 키릴 문자, 성 소피아 성당</p></div>
+      <div class="info-box" style="background:var(--amber-l)"><h4>D · 크리스트교의 세계화</h4><p>밀라노 칙령(313) → 국교화 → 세계 종교로 성장. 오늘날 20억 신자</p></div>
+    </div>
+    <div style="background:var(--s2);border-radius:var(--radius-sm);padding:12px;margin-bottom:1rem;font-size:12px;color:var(--t2)">
+      <strong style="color:var(--teal-d)">슬라이드 구성</strong><br>
+      1장 선택한 유산 + 왜 위대한가 / 2장 역사적 근거 2가지 / 3장 오늘날의 흔적(사진·사례)
+    </div>
+
+    <div class="form-row">
+      <div><label class="form-lbl">이름</label><input class="form-inp" id="g-name" placeholder="이름" type="text"/></div>
+      <div><label class="form-lbl">모둠</label>
+        <select class="form-sel" id="g-group">
+          <option value="1">1모둠</option><option value="2">2모둠</option><option value="3">3모둠</option>
+          <option value="4">4모둠</option><option value="5">5모둠</option><option value="6">6모둠</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div><label class="form-lbl">역할</label>
+        <select class="form-sel" id="g-role">
+          <option value="기록자">📝 기록자 — 탐구 과정 정리</option>
+          <option value="발표자">🎤 발표자 — 발표 내용 초안</option>
+          <option value="분석자">🔍 분석자 — 원인·결과 분석</option>
+          <option value="연결자">🌐 연결자 — 현대와의 연결</option>
+        </select>
+      </div>
+      <div><label class="form-lbl">선택 유산</label>
+        <select class="form-sel" id="g-topic">
+          <option value="A">A · 프랑크 왕국의 유산</option>
+          <option value="B">B · 유스티니아누스 법전</option>
+          <option value="C">C · 그리스 정교·비잔티움 문화</option>
+          <option value="D">D · 크리스트교의 세계화</option>
+        </select>
+      </div>
+    </div>
+    <label class="form-lbl">탐구 내용 <span style="font-size:11px;color:var(--t3)" id="g-cnt">(0자)</span></label>
+    <textarea class="form-ta" id="g-text" placeholder="역할에 맞게 탐구한 내용을 작성해 보세요." oninput="document.getElementById('g-cnt').textContent='('+this.value.length+'자)'"></textarea>
+    <button class="btn-primary" onclick="submitGroup()"><i class="ti ti-send" aria-hidden="true"></i> 제출하기</button>
+    <div id="g-preview" style="margin-top:12px"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     📊 TEACHER DASHBOARD
+═══════════════════════════════════════ -->
+<div id="panel-dashboard" class="panel">
+  <div class="card" style="border:2px solid var(--orange)">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:1rem">
+      <i class="ti ti-lock" style="font-size:20px;color:var(--orange)" aria-hidden="true"></i>
+      <span style="font-size:15px;font-weight:700">교사 전용 현황판</span>
+      <span class="badge b-orange" style="margin-left:auto">교사용</span>
+    </div>
+    <div id="t-login">
+      <label class="form-lbl">비밀번호</label>
+      <div style="display:flex;gap:8px;margin-bottom:8px">
+        <input type="password" class="form-inp" id="t-pw" placeholder="비밀번호 입력" style="flex:1;margin-bottom:0" onkeydown="if(event.key==='Enter')tLogin()"/>
+        <button class="btn-primary" onclick="tLogin()">입장</button>
+      </div>
+      <p style="font-size:11px;color:var(--t3)">기본 비밀번호: <code style="background:var(--s2);padding:2px 6px;border-radius:4px">history2025</code> — HTML의 <code>TEACHER_PW</code> 변수에서 변경</p>
+    </div>
+    <div id="t-dash" style="display:none">
+      <div class="stat-grid" id="t-stats"></div>
+
+      <div class="sec-head"><i class="ti ti-pencil" aria-hidden="true"></i> 개인 글쓰기 제출</div>
+      <div class="filter-tabs" id="wf">
+        <button class="ftab on" onclick="fW('all',this)">전체</button>
+        <button class="ftab" onclick="fW('q1',this)">주제 ①</button>
+        <button class="ftab" onclick="fW('q2',this)">주제 ②</button>
+        <button class="ftab" onclick="fW('q3',this)">주제 ③</button>
+        <button class="ftab" onclick="fW('q4',this)">주제 ④</button>
+      </div>
+      <div id="t-wlist"></div>
+
+      <div class="sec-head"><i class="ti ti-users" aria-hidden="true"></i> 모둠 탐구 제출</div>
+      <div class="filter-tabs" id="gf">
+        <button class="ftab on" onclick="fG('all',this)">전체</button>
+        <button class="ftab" onclick="fG('1',this)">1모둠</button>
+        <button class="ftab" onclick="fG('2',this)">2모둠</button>
+        <button class="ftab" onclick="fG('3',this)">3모둠</button>
+        <button class="ftab" onclick="fG('4',this)">4모둠</button>
+        <button class="ftab" onclick="fG('5',this)">5모둠</button>
+        <button class="ftab" onclick="fG('6',this)">6모둠</button>
+      </div>
+      <div id="t-glist"></div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:1rem">
+        <button class="btn-sec" onclick="exportCSV()"><i class="ti ti-download" aria-hidden="true"></i> CSV 내보내기</button>
+        <button class="btn-danger" onclick="clearAll()"><i class="ti ti-trash" aria-hidden="true"></i> 전체 초기화</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ── CONFIG ── */
+const TEACHER_PW='history2025';
+const KEY='christ_spread_v1';
+const W_LBL={q1:'① 크리스트교 분열 원인',q2:'② 비잔티움 1000년 지속',q3:'③ 카를루스 대제 영향',q4:'④ 콘스탄티노폴리스 시민'};
+const G_LBL={A:'프랑크 왕국의 유산',B:'유스티니아누스 법전',C:'그리스 정교·비잔티움 문화',D:'크리스트교의 세계화'};
+
+/* ── DATA ── */
+let writes=[],groups=[],wFilter='all',gFilter='all';
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');writes=d.w||[];groups=d.g||[];}catch(e){}}
+function save(){localStorage.setItem(KEY,JSON.stringify({w:writes,g:groups}));}
+
+/* ── TOAST ── */
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400);}
+
+/* ── TABS ── */
+const PANELS=['overview','frank','byzantine','escape','activity','dashboard'];
+function go(name){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach((b,i)=>{b.classList.remove('on');if(PANELS[i]===name)b.classList.add('on');});
+  document.getElementById('panel-'+name).classList.add('on');
+  if(name==='escape')initEscape();
+  if(name==='dashboard'&&document.getElementById('t-dash').style.display==='block')renderDash();
+}
+
+/* ── EXPAND ── */
+function toggleD(btn){const d=btn.nextElementSibling;d.classList.toggle('open');btn.innerHTML=d.classList.contains('open')?'<i class="ti ti-chevron-up" aria-hidden="true"></i> 접기':'<i class="ti ti-chevron-down" aria-hidden="true"></i> 더 보기';}
+
+/* ── ACTIVITY SUB-TABS ── */
+function switchAct(name){
+  ['write','interview','debate','group'].forEach(n=>{
+    document.getElementById('act-'+n).style.display=n===name?'block':'none';
+    document.getElementById('abt-'+n).classList.toggle('on',n===name);
+  });
+}
+
+/* ── ESCAPE ROOM ── */
+const ER_QS=[
+  {lvl:'1단계 · 프랑크 왕국의 탄생',q:'클로비스가 왕국을 세우며 개종한 종교는?',opts:['이슬람교','불교','크리스트교','유대교'],ans:2,ok:'크리스트교 개종으로 로마 교회와 협력 → 게르만·로마 문화 융합 기반 마련!'},
+  {lvl:'2단계 · 황제 관 수여',q:'카를루스 대제가 황제 관을 수여한 기관은?',opts:['원로원','로마 교황','비잔티움 황제','프랑크 귀족'],ans:1,ok:'800년 로마 교황으로부터 황제 관 수여 → 서유럽 크리스트교 문명권 형성!'},
+  {lvl:'3단계 · 비잔티움 전성기',q:'유스티니아누스 황제 때 집대성된 것은?',opts:['함무라비 법전','12표법','유스티니아누스 법전','나폴레옹 법전'],ans:2,ok:'유스티니아누스 법전은 로마법 집대성 → 유럽 근대 법률의 토대!'},
+  {lvl:'4단계 · 성상 숭배 금지령',q:'성상 숭배 금지령을 내린 비잔티움 황제는?',opts:['콘스탄티누스','레오 3세','유스티니아누스','디오클레티아누스'],ans:1,ok:'레오 3세의 성상 숭배 금지령(726) → 동서 교회 갈등 심화 → 1054년 분열!'},
+  {lvl:'5단계 · 비잔티움 멸망',q:'비잔티움 제국을 멸망시킨 세력은?',opts:['몽골 제국','프랑크 왕국','오스만 제국','셀주크 튀르크'],ans:2,ok:'1453년 오스만 제국이 콘스탄티노폴리스 함락 → 비잔티움 천 년 역사 종식!'},
+];
+let erAnswered=new Array(5).fill(false),erTimer=null,erSeconds=300,erStarted=false;
+
+function initEscape(){
+  if(erStarted)return;
+  erStarted=true;
+  renderEr();
+  erTimer=setInterval(()=>{
+    erSeconds--;
+    const m=String(Math.floor(erSeconds/60)).padStart(2,'0');
+    const s=String(erSeconds%60).padStart(2,'0');
+    document.getElementById('er-timer').textContent=m+':'+s;
+    if(erSeconds<=0){clearInterval(erTimer);toast('시간 초과! 다시 도전해보세요.');}
+  },1000);
+}
+
+function renderEr(){
+  const solved=erAnswered.filter(Boolean).length;
+  document.getElementById('er-pfill').style.width=(solved/5*100)+'%';
+  document.getElementById('er-pscore').textContent=solved+' / 5';
+  const g=document.getElementById('er-grid');
+  g.innerHTML=ER_QS.map((q,i)=>`
+    <div class="er-q${erAnswered[i]?' solved':''}" id="erq${i}">
+      <div class="er-q-num">${q.lvl}</div>
+      <div class="er-q-text">${q.q}</div>
+      ${erAnswered[i]
+        ?`<div class="er-q-ans">✓ ${q.ok}</div>`
+        :`<div class="er-opts">${q.opts.map((o,j)=>`<button class="er-opt" onclick="ansEr(${i},${j})" id="erq${i}o${j}">${'①②③④'[j]} ${o}</button>`).join('')}</div>`}
+    </div>`).join('');
+  if(solved===5)showFame();
+}
+
+function ansEr(qi,oi){
+  const q=ER_QS[qi];
+  const opts=document.querySelectorAll(`#erq${qi} .er-opt`);
+  opts.forEach(o=>o.disabled=true);
+  if(oi===q.ans){
+    opts[oi].classList.add('right');
+    erAnswered[qi]=true;
+    setTimeout(()=>renderEr(),900);
+  } else {
+    opts[oi].classList.add('wrong');
+    opts[q.ans].classList.add('right');
+    document.getElementById('erq'+qi).classList.add('wrong-anim');
+    setTimeout(()=>{opts.forEach(o=>{o.disabled=false;o.classList.remove('right','wrong');});
+      document.getElementById('erq'+qi).classList.remove('wrong-anim');},1200);
+  }
+}
+
+function showFame(){
+  clearInterval(erTimer);
+  const elapsed=300-erSeconds;
+  const m=String(Math.floor(elapsed/60)).padStart(2,'0'),s=String(elapsed%60).padStart(2,'0');
+  const f=document.getElementById('er-fame');
+  f.style.display='block';
+  f.innerHTML=`<h4>🏆 ROMA VICTOR!</h4><p>탈출 성공! 크리스트교 역사의 정복자</p><div class="er-timer" style="font-size:18px">⏱ ${m}:${s} · 🏅 100/100</div><div style="display:flex;gap:6px;justify-content:center;margin-top:10px"><span style="font-size:20px">①</span><span style="font-size:20px">②</span><span style="font-size:20px">③</span><span style="font-size:20px">④</span><span style="font-size:20px">⑤</span></div>`;
+}
+
+function resetEscape(){
+  clearInterval(erTimer);erSeconds=300;erStarted=false;erAnswered=new Array(5).fill(false);
+  document.getElementById('er-fame').style.display='none';
+  document.getElementById('er-timer').textContent='05:00';
+  document.getElementById('er-pfill').style.width='0%';
+  document.getElementById('er-pscore').textContent='0 / 5';
+  document.getElementById('er-grid').innerHTML='';
+  erStarted=false;
+  initEscape();
+}
+
+/* ── AI INTERVIEW ── */
+let ivChar='카를루스 대제',ivIcon='👑',ivRole='프랑크 왕국의 황제',ivHist=[];
+const CHAR_INTROS={
+  '카를루스 대제':'나는 프랑크 왕국의 황제 카를루스요! 게르만·로마·크리스트교 문화를 하나로 통합하고 서유럽의 기틀을 마련했소. 무엇이든 물어보시오!',
+  '유스티니아누스 황제':'나는 동로마 제국의 황제 유스티니아누스입니다. 로마법을 집대성하고 성 소피아 성당을 재건했습니다. 질문하십시오.',
+  '클로비스':'나는 프랑크 왕국을 세운 클로비스요. 크리스트교로 개종하여 교회와 손잡고 로마-게르만 융합의 기틀을 마련했소!',
+  '초기 크리스트교 신자':'나는 박해받던 크리스트교 신자입니다. 로마의 탄압 속에서도 신앙을 지켰습니다. 우리의 이야기를 들어보시겠어요?'
+};
+const CHAR_CHIPS={
+  '카를루스 대제':['황제 관을 받은 이유는?','크리스트교와의 관계는?','왕국 분열 소감은?','서유럽에 미친 영향은?'],
+  '유스티니아누스 황제':['법전을 편찬한 이유는?','성 소피아 성당 이야기는?','황제 교황주의란?','비잔티움 문화의 특징은?'],
+  '클로비스':['개종 결정의 이유는?','교회와 어떻게 협력했나요?','게르만족 통합 방법은?','로마 문화를 어떻게 받아들였나요?'],
+  '초기 크리스트교 신자':['박해는 어떠했나요?','밀라노 칙령 이후는?','신앙을 지킨 이유는?','크리스트교가 왜 퍼졌을까요?']
+};
+
+function selectChar(el,name,icon,role){
+  document.querySelectorAll('.iv-char').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+  ivChar=name;ivIcon=icon;ivRole=role;ivHist=[];
+  document.getElementById('iv-char-icon').textContent=icon;
+  document.getElementById('iv-char-name').textContent=name;
+  document.getElementById('iv-intro-msg').textContent=CHAR_INTROS[name]||'안녕하세요!';
+  document.getElementById('iv-history').innerHTML='';
+  const chips=CHAR_CHIPS[name]||[];
+  document.getElementById('iv-chips').innerHTML=chips.map(c=>`<button class="iv-chip" onclick="askChar('${c}')">${c}</button>`).join('');
+}
+
+function askChar(q){document.getElementById('iv-input').value=q;sendIv();}
+
+async function sendIv(){
+  const inp=document.getElementById('iv-input');
+  const q=inp.value.trim();if(!q)return;
+  inp.value='';
+  addIvMsg('user',q);
+  ivHist.push({role:'user',content:q});
+  document.getElementById('iv-loading').classList.add('show');
+  try{
+    const sys=`당신은 ${ivChar}입니다(${ivRole}). 중학생이 역사 학습을 위해 인터뷰하고 있습니다. 해당 인물의 입장에서 역사적으로 정확하게, 하지만 쉽고 생생하게 1인칭으로 답하세요. 답변은 3~5문장 이내로 간결하게.`;
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:400,system:sys,messages:ivHist})});
+    const d=await r.json();
+    const ans=d.content.map(c=>c.text||'').join('');
+    ivHist.push({role:'assistant',content:ans});
+    addIvMsg('char',ans);
+  }catch(e){addIvMsg('char','(답변 생성 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.)');}
+  document.getElementById('iv-loading').classList.remove('show');
+}
+
+function addIvMsg(type,txt){
+  const h=document.getElementById('iv-history');
+  const d=document.createElement('div');
+  d.className=type==='user'?'iv-msg-user':'iv-msg-char';
+  d.textContent=txt;
+  h.appendChild(d);h.scrollTop=h.scrollHeight;
+}
+
+/* ── AI DEBATE ── */
+let dbSide='',dbHist=[];
+function chooseDbSide(s,btn){
+  dbSide=s;dbHist=[];
+  document.querySelectorAll('.db-choose button').forEach(b=>b.classList.remove('chosen'));
+  btn.classList.add('chosen');
+  document.getElementById('db-hint').style.display='block';
+  document.getElementById('db-chat').innerHTML='';
+  const intro=s==='pro'?'좋습니다! 변호인 입장에서 "콘스탄티누스의 크리스트교 공인은 종교의 자유를 위한 것"이라고 주장해 보세요. 역사적 근거를 들어 주장하면 검사 입장에서 반박하겠습니다.'
+    :s==='con'?'좋습니다! 검사 입장에서 "크리스트교 공인은 제국 통치의 수단"이라고 주장해 보세요. 근거를 들면 변호인 입장에서 반론하겠습니다.'
+    :'조건부 동의 입장이군요! "일부는 종교적, 일부는 정치적"이라는 균형 잡힌 시각으로 논거를 전개해 보세요.';
+  addDbMsg('ai',intro);
+  dbHist.push({role:'assistant',content:intro});
+}
+
+async function sendDebate(){
+  const ta=document.getElementById('db-input');
+  const q=ta.value.trim();if(!q){toast('내 주장을 입력해 주세요.');return;}
+  if(!dbSide){toast('먼저 토론 입장을 선택해 주세요.');return;}
+  ta.value='';
+  addDbMsg('user',q);dbHist.push({role:'user',content:q});
+  try{
+    const sideDesc=dbSide==='pro'?'변호인(크리스트교 공인은 종교의 자유)':dbSide==='con'?'검사(제국 통치의 수단)':'조건부 동의';
+    const sys=`당신은 역사 AI 토론 코치입니다. 학생은 "${sideDesc}" 입장입니다. 학생의 주장에서 약한 근거를 짚어주고, 반대 입장에서 반박하세요. 다음 강화할 점도 제안하세요. 중학생 수준에 맞게, 역사적 사실(밀라노 칙령 313년, 4세기 말 국교화, 제국 통합 등)을 기반으로 답하세요. 4~6문장 이내.`;
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:500,system:sys,messages:dbHist})});
+    const d=await r.json();
+    const ans=d.content.map(c=>c.text||'').join('');
+    dbHist.push({role:'assistant',content:ans});
+    addDbMsg('ai',ans);
+  }catch(e){addDbMsg('ai','(오류 발생. 잠시 후 다시 시도해 주세요.)');}
+}
+
+function addDbMsg(type,txt){
+  const c=document.getElementById('db-chat');
+  const d=document.createElement('div');
+  d.className=type==='user'?'db-msg-user':'db-msg-ai';
+  d.textContent=txt;
+  c.appendChild(d);c.scrollTop=c.scrollHeight;
+}
+
+/* ── WRITE SUBMIT ── */
+function submitWrite(){
+  const name=document.getElementById('w-name').value.trim();
+  const topic=document.getElementById('w-topic').value;
+  const text=document.getElementById('w-text').value.trim();
+  if(!name){toast('이름을 입력해 주세요.');return;}
+  if(text.length<50){toast('50자 이상 작성해 주세요.');return;}
+  writes.push({name,topic,text,time:new Date().toLocaleString('ko-KR')});
+  save();
+  document.getElementById('w-text').value='';
+  document.getElementById('w-cnt').textContent='(0자)';
+  toast('제출 완료! 선생님이 확인할 수 있습니다. ✓');
+  renderMyWrites();
+}
+function renderMyWrites(){
+  const name=document.getElementById('w-name').value.trim();
+  const mine=writes.filter(w=>w.name===name);
+  const el=document.getElementById('w-history');
+  if(!mine.length){el.innerHTML='';return;}
+  el.innerHTML=`<div style="margin-top:8px;font-size:12px;font-weight:700;color:var(--t2)">내 제출 내역 (${mine.length}건)</div>`+mine.map(w=>`<div class="entry-card" style="margin-top:6px"><div class="entry-meta"><span class="entry-name">${w.name}</span><span class="badge b-orange" style="font-size:10px">${W_LBL[w.topic]||w.topic}</span><span class="entry-time">${w.time}</span></div><div class="entry-body">${w.text.substring(0,80)}${w.text.length>80?'…':''}</div></div>`).join('');
+}
+
+/* ── GROUP SUBMIT ── */
+function submitGroup(){
+  const name=document.getElementById('g-name').value.trim();
+  const group=document.getElementById('g-group').value;
+  const role=document.getElementById('g-role').value;
+  const topic=document.getElementById('g-topic').value;
+  const text=document.getElementById('g-text').value.trim();
+  if(!name){toast('이름을 입력해 주세요.');return;}
+  if(!text){toast('탐구 내용을 작성해 주세요.');return;}
+  groups.push({name,group,role,topic,text,time:new Date().toLocaleString('ko-KR')});
+  save();
+  document.getElementById('g-text').value='';
+  document.getElementById('g-cnt').textContent='(0자)';
+  toast(`${group}모둠 제출 완료! ✓`);
+  renderGPreview();
+}
+function renderGPreview(){
+  const gnum=document.getElementById('g-group').value;
+  const el=document.getElementById('g-preview');
+  const entries=groups.filter(g=>g.group===gnum);
+  if(!entries.length){el.innerHTML='';return;}
+  el.innerHTML=`<div style="margin-top:8px;font-size:12px;font-weight:700;color:var(--t2)">${gnum}모둠 제출 현황 (${entries.length}건)</div>`+entries.map(g=>`<div class="entry-card" style="margin-top:6px"><div class="entry-meta"><span class="entry-name">${g.name}</span><span class="badge b-teal" style="font-size:10px">${g.role}</span><span class="entry-time">${g.time}</span></div><div class="entry-topic">${G_LBL[g.topic]||g.topic}</div><div class="entry-body">${g.text}</div></div>`).join('');
+}
+
+/* ── DASHBOARD ── */
+function tLogin(){
+  if(document.getElementById('t-pw').value===TEACHER_PW){
+    document.getElementById('t-login').style.display='none';
+    document.getElementById('t-dash').style.display='block';
+    renderDash();
+  }else{toast('비밀번호가 올바르지 않습니다.');}
+}
+function renderDash(){
+  const ws=new Set(writes.map(w=>w.name)).size;
+  const gs=new Set(groups.map(g=>g.name)).size;
+  document.getElementById('t-stats').innerHTML=`
+    <div class="stat-box"><div class="stat-num">${writes.length}</div><div class="stat-lbl">개인 글쓰기</div></div>
+    <div class="stat-box"><div class="stat-num">${ws}</div><div class="stat-lbl">참여 학생</div></div>
+    <div class="stat-box"><div class="stat-num">${groups.length}</div><div class="stat-lbl">모둠 탐구</div></div>
+    <div class="stat-box"><div class="stat-num">${gs}</div><div class="stat-lbl">모둠 참여</div></div>`;
+  renderWList();renderGList();
+}
+function fW(f,btn){wFilter=f;document.querySelectorAll('#wf .ftab').forEach(b=>b.classList.remove('on'));btn.classList.add('on');renderWList();}
+function fG(f,btn){gFilter=f;document.querySelectorAll('#gf .ftab').forEach(b=>b.classList.remove('on'));btn.classList.add('on');renderGList();}
+function renderWList(){
+  const el=document.getElementById('t-wlist');
+  const list=wFilter==='all'?writes:writes.filter(w=>w.topic===wFilter);
+  el.innerHTML=list.length?list.map(w=>`<div class="entry-card"><div class="entry-meta"><span class="entry-name">${w.name}</span><span class="badge b-orange" style="font-size:10px">${W_LBL[w.topic]||w.topic}</span><span class="entry-time">${w.time}</span></div><div class="entry-body">${w.text}</div></div>`).join(''):'<p class="empty-msg">제출된 내용이 없습니다.</p>';
+}
+function renderGList(){
+  const el=document.getElementById('t-glist');
+  const list=gFilter==='all'?groups:groups.filter(g=>g.group===gFilter);
+  el.innerHTML=list.length?list.map(g=>`<div class="entry-card"><div class="entry-meta"><span class="entry-name">${g.name} <span style="color:var(--t3)">(${g.group}모둠)</span></span><span class="badge b-teal" style="font-size:10px">${g.role}</span><span class="entry-time">${g.time}</span></div><div class="entry-topic">${G_LBL[g.topic]||g.topic}</div><div class="entry-body">${g.text}</div></div>`).join(''):'<p class="empty-msg">제출된 내용이 없습니다.</p>';
+}
+function exportCSV(){
+  let csv='\uFEFF유형,이름,모둠,역할,주제,내용,시간\n';
+  writes.forEach(w=>{csv+=`개인글쓰기,"${w.name}",,,"${W_LBL[w.topic]}","${w.text.replace(/"/g,'""')}","${w.time}"\n`;});
+  groups.forEach(g=>{csv+=`모둠탐구,"${g.name}","${g.group}모둠","${g.role}","${G_LBL[g.topic]}","${g.text.replace(/"/g,'""')}","${g.time}"\n`;});
+  const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),download:'크리스트교확산_제출데이터.csv'});
+  a.click();
+}
+function clearAll(){
+  if(!confirm('모든 제출 데이터를 삭제하시겠습니까?'))return;
+  writes=[];groups=[];save();renderDash();toast('초기화 완료');
+}
+
+/* ── INIT ── */
+load();
+</script>
